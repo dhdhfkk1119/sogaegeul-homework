@@ -1,0 +1,8 @@
+{
+  "name": "sogaegeul-homework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI가 가게를 추천할 때 꺼낸 말과 내 소개글을 견주는 서비스",
+  "engines": { "node": ">=22" },
+  "scripts": { "dev": "node --env-file-if-exists=.env dev.js", "test": "node --test test/app.test.js" }
+}
