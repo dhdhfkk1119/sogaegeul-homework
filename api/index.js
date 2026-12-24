@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
   const b = BIZ.find((x) => "/" + x.path === path);
   if (!b) return send(404, view.message(origin, "/", "missing"), "public, max-age=0, s-maxage=600");
   try {
-    const d = await read(b.key);
+    const d = await read(b);
     send(200, view.biz(origin, b, d), d.stale || !d.answers ? "public, max-age=0, s-maxage=300" : long);
   } catch (e) {
     if (!e.kind) console.error(e);

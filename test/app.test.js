@@ -12,7 +12,7 @@ test("키가 없으면 이유를 알리고 저장하지 않는다", async () => 
 test("답변을 세어 첫 HTML에 넣고 출처와 측정 주를 보여준다", async () => {
   process.env.GENRANK_API_KEY = "test-key-only"; const r = await get("/cafe");
   assert.equal(r.status, 200); assert.equal(state.auth, "Bearer test-key-only");
-  assert.match(r.text, /답변 19개 중 <b>14개<\/b>/); // 가격: 5+5+4
+  assert.match(r.text, /답변 19개 중 14개가 말했어요/); // 가격: 5+5+4
   assert.match(r.text, /출처 <a href="https:\/\/www\.genrank\.com\/ko-kr\/c\/places-cafes">GenRank\.com/); assert.match(r.text, /2026년 12월 20일/);
   assert.ok(!r.text.includes("test-key-only")); assert.ok(!r.text.includes("<script>alert"));
 });
